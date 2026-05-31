@@ -1,0 +1,442 @@
+openapi: 3.0.0
+info:
+  title: Subscriber and Subscription API
+  version: 1.0.0
+  description: |
+    API для subscribers та subscriptions.
+    Авторизація через Keycloak (realm danil, client subscriber-app).
+    Ролі: SubscriberApiViewer (GET), SubscriberApiWriter (POST/PUT/DELETE).
+
+servers:
+  - url: http://localhost:8000/api
+    description: Laravel API Server
+
+security:
+  - bearerAuth: []
+  - oAuth2AuthCode:
+      - openid
+      - profile
+      - email
+  - oAuth2ClientCredentials:
+      - openid
+
+paths:
+  /health:
+    get:
+      summary: Public health check
+      tags: [System]
+      security: []
+      responses:
+        '200':
+          description: Service is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /subscribers:
+    get:
+      summary: Get all subscribers
+      tags: [Subscribers]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      responses:
+        '200':
+          description: Paginated list of subscribers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriberPaginatedResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      summary: Create a new subscriber
+      tags: [Subscribers]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriberInput'
+      responses:
+        '201':
+          description: Created subscriber
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscriber'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /subscribers/{subscriberId}:
+    get:
+      summary: Get a specific subscriber
+      tags: [Subscribers]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      parameters:
+        - $ref: '#/components/parameters/subscriberId'
+      responses:
+        '200':
+          description: Subscriber details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscriber'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      summary: Update a subscriber
+      tags: [Subscribers]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      parameters:
+        - $ref: '#/components/parameters/subscriberId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriberInput'
+      responses:
+        '200':
+          description: Updated subscriber
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscriber'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      summary: Delete a subscriber
+      tags: [Subscribers]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      parameters:
+        - $ref: '#/components/parameters/subscriberId'
+      responses:
+        '204':
+          description: Subscriber deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /subscriptions:
+    get:
+      summary: Get all subscriptions
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      responses:
+        '200':
+          description: Paginated list of subscriptions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPaginatedResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      summary: Create a subscription
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionInput'
+      responses:
+        '201':
+          description: Created subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /subscriptions/{subscriptionId}:
+    get:
+      summary: Get a specific subscription
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      parameters:
+        - $ref: '#/components/parameters/subscriptionId'
+      responses:
+        '200':
+          description: Subscription details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      summary: Update a subscription
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      parameters:
+        - $ref: '#/components/parameters/subscriptionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionInput'
+      responses:
+        '200':
+          description: Updated subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      summary: Delete a subscription
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+        - oAuth2AuthCode: [openid]
+        - oAuth2ClientCredentials: [openid]
+      parameters:
+        - $ref: '#/components/parameters/subscriptionId'
+      responses:
+        '204':
+          description: Subscription deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token from Keycloak
+
+    oAuth2AuthCode:
+      type: oauth2
+      description: Authorization Code Flow
+      flows:
+        authorizationCode:
+          authorizationUrl: http://localhost:8080/realms/danil/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8080/realms/danil/protocol/openid-connect/token
+          scopes:
+            openid: OpenID Connect
+            profile: Profile information
+            email: Email address
+
+    oAuth2ClientCredentials:
+      type: oauth2
+      description: Client Credentials Flow
+      flows:
+        clientCredentials:
+          tokenUrl: http://localhost:8080/realms/danil/protocol/openid-connect/token
+          scopes:
+            openid: OpenID Connect
+
+  parameters:
+    subscriberId:
+      name: subscriberId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    subscriptionId:
+      name: subscriptionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid JWT token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Insufficient role (SubscriberApiViewer / SubscriberApiWriter)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+
+    SubscriberInput:
+      type: object
+      required: [email, name]
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+
+    Subscriber:
+      allOf:
+        - $ref: '#/components/schemas/SubscriberInput'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            subscriptions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Subscription'
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+
+    SubscriptionInput:
+      type: object
+      required: [subscriber_id, service, topic]
+      properties:
+        subscriber_id:
+          type: string
+          format: uuid
+        service:
+          type: string
+        topic:
+          type: string
+        payload:
+          type: object
+        expired_at:
+          type: string
+          format: date-time
+
+    Subscription:
+      allOf:
+        - $ref: '#/components/schemas/SubscriptionInput'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            subscriber:
+              $ref: '#/components/schemas/Subscriber'
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+
+    PaginationMeta:
+      type: object
+      properties:
+        current_page:
+          type: integer
+        from:
+          type: integer
+          nullable: true
+        last_page:
+          type: integer
+        path:
+          type: string
+        per_page:
+          type: integer
+        to:
+          type: integer
+          nullable: true
+        total:
+          type: integer
+
+    SubscriberPaginatedResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subscriber'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    SubscriptionPaginatedResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subscription'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'

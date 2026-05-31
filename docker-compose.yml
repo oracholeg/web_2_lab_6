@@ -1,15 +1,19 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: lab5-postgres
+  laravel:
+    image: php:8.4-cli
+    working_dir: /app
     ports:
-      - "5433:5432"
-    environment:
-      POSTGRES_USER: pguser
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: nestjs
+      - "8000:8000"
     volumes:
-      - postgres_data:/data
+      - ./laravel-app:/app
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    restart: unless-stopped
 
-volumes:
-  postgres_data:
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8082:8080"
+    environment:
+      SWAGGER_JSON: /openapi/laravel-api-spec.yaml
+    volumes:
+      - ./openapi/laravel-api-spec.yaml:/openapi/laravel-api-spec.yaml:ro

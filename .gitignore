@@ -1,34 +1,31 @@
-# Залежності та збірка
-node_modules/
-dist/
-build/
-coverage/
+# Laravel
+/laravel-app/vendor/
+/laravel-app/node_modules/
+/laravel-app/.env
+/laravel-app/database/database.sqlite
+/laravel-app/storage/*.key
+/laravel-app/.phpunit.result.cache
+/laravel-app/public/hot
+/laravel-app/public/storage
+/laravel-app/storage/logs/*
+/laravel-app/storage/framework/cache/*
+/laravel-app/storage/framework/sessions/*
+/laravel-app/storage/framework/views/*
 
-# Секрети та локальна конфігурація
-.env
-.env.*
-!.env.example
-config.env
-
-# Методичні матеріали (не частина звіту)
-backend-examples/
-
-# IDE та ОС
+# IDE
 .idea/
 .vscode/
 *.swp
-*.swo
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Логи та тимчасові файли
-*.log
-npm-debug.log*
-.temp/
-.tmp/
+# Методичні матеріали (локальна копія, не для git)
+/backend-examples/
 
-# TypeScript
-*.tsbuildinfo
-
-# Docker volumes (локальні дані)
-postgres_data/
+# Composer temp
+/laravel-app/vendor/composer/tmp-*
+/laravel-app/vendor/composer/*.zip
+/laravel-app/vendor/composer/*.zip~
+/laravel-app/vendor/composer/d5c5085d/
